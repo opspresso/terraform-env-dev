@@ -1,14 +1,15 @@
 # terraform-env-dev
 
 계정 nalbam-dev(`208587068532`, `ap-northeast-2`)의 AWS 리소스를 관리합니다. 이 계정은 Agent Runway 환경 `dev`의 `eb` target 앱을 실행합니다.
+
+> **2026-12-15:** AgentOps를 Clush로 이전해 Agent Runway가 없어졌습니다. 환경 `dev`의 `3-domain`(`dev.rovr.dev` zone)과 `8-runway-target`을 destroy하고 코드에서 지웠습니다. 남은 root는 `1-account`뿐입니다.
+
 Agent Runway와 그 설치 계정 opspresso(`396608815058`)의 리소스는 [terraform-env-opsp](https://github.com/opspresso/terraform-env-opsp)가, 계정 생성과 접근 포털 권한은 terraform-env-me(관리 계정 nalbam-me, private)가 관리합니다.
 `dev/`의 각 디렉터리는 독립된 Terraform root입니다.
 
 | 디렉터리 | 용도 |
 | --- | --- |
 | [1-account](dev/1-account/README.md) | 계정 기본 설정: IAM account alias, S3 account public access block, EBS 기본 암호화, state bucket versioning |
-| [3-domain](dev/3-domain/README.md) | public zone `dev.rovr.dev`. opspresso `rovr.dev`가 위임한다 |
-| [8-runway-target](dev/8-runway-target/README.md) | Agent Runway 계정 `nalbam-dev`와 환경 `dvm`의 `eb` target: 인증서 `*.dev.rovr.dev`, Variable KMS key, deploy·secrets 역할, app boundary, EB 서비스 역할, source bundle bucket |
 
 처음 적용할 때의 순서는 다음과 같습니다. opspresso 쪽 변경은 terraform-env-opsp `demo/8-app-delivery`에 있습니다.
 
